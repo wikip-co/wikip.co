@@ -56,8 +56,16 @@ mkdir -p "$destination"
 rsync -a --delete --delete-excluded --exclude='.git' --exclude-from="$exclude_file" \
   "${source_repo}/" "${destination}/"
 
+# Preserve the working file's mtime for staged and unstaged edits. Restoring
+# the old commit time on these pages makes Hexo reuse stale cached content.
+declare -A changed=()
+while IFS= read -r -d '' file; do
+  changed["$file"]=1
+done < <(git -C "$source_repo" diff --name-only -z HEAD -- '*.md')
+
 git -C "$source_repo" ls-files -z -- '*.md' |
   while IFS= read -r -d '' file; do
+    [[ -z "${changed[$file]:-}" ]] || continue
     timestamp="$(git -C "$source_repo" log -1 --format=%ct -- "$file")"
     if [[ -n "$timestamp" && -f "$destination/$file" ]]; then
       touch -d "@${timestamp}" "$destination/$file"
