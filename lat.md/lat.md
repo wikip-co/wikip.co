@@ -13,3 +13,11 @@ Start at [[scripts/prepare-content]]. See the [system handbook](https://wikip-co
 Exercise the preparation boundary test and verify the rendered page against its intended content revision.
 
 Follow [[tests/test_prepare_content.py]] for the corresponding check or workflow.
+
+## Explore
+
+Trace one operation across the commands and the component diagrams.
+
+- [[operation|Build from the intended content revision]]
+- [[diagrams|Architecture and behavior]]
+- [All components](https://wikip-co.github.io/wikip-research-project/repositories/)
