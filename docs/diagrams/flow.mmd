@@ -1,0 +1,24 @@
+flowchart TB
+    n0(["Receive build event"])
+    n1{"Content SHA provided?"}
+    n2(["Use content main"])
+    n3["Check out pinned content"]
+    n4["Prepare source posts"]
+    n5{"Clean build succeeds?"}
+    n6(["Publish site then build image"])
+    n7(["Stop failed build"])
+    n0 --> n1
+    n1 -->|No| n2
+    n1 -->|Yes| n3
+    n2 --> n4
+    n3 --> n4
+    n4 --> n5
+    n5 -->|Yes| n6
+    n5 -->|No| n7
+    classDef pass fill:#d5f6e6,stroke:#17835e,color:#104f42
+    classDef issue fill:#ffe7d8,stroke:#c95628,color:#81330a
+    classDef check fill:#e4efff,stroke:#476fba,color:#103568
+    class n1 check
+    class n5 check
+    class n7 issue
+    class n6 pass

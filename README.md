@@ -1,5 +1,7 @@
 # wikip.co
 
+[Architecture, commands, modules and behavior diagrams](docs/diagrams/README.md)
+
 A static wiki built with Node.js and Hexo.
 
 ## Architecture

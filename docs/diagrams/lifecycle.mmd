@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Scheduled
+    Scheduled --> Prepared : Checkouts ready
+    Prepared --> Built : Hexo success
+    Prepared --> Failed : Build error
+    Built --> SitePublished : Publish output
+    SitePublished --> ImagePushed : Registry upload
+    SitePublished --> Failed : Image error
