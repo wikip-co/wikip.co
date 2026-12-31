@@ -1,5 +1,7 @@
 # wikip.co
 
+[Component guide](lat.md/lat.md) · [Research handbook](https://wikip-co.github.io/wikip-research-project/)
+
 [Architecture, commands, modules and behavior diagrams](docs/diagrams/README.md)
 
 A static wiki built with Node.js and Hexo.
