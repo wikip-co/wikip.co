@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 
+# @lat: [[lat.md/operation#Troubleshooting and verification]]
 class Preparation(unittest.TestCase):
     def test_git_dates_only_apply_to_clean_files(self):
         root = Path(__file__).resolve().parents[1]

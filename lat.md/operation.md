@@ -15,3 +15,5 @@ Follow [[scripts/build-site]] from preparation to rendering. Compare a changed p
 A merge in content can trigger downstream work. Inspect the actual build result and the public page including its citation links. A successful repository event alone cannot establish what readers received.
 
 See [[diagrams|the system views]] and [[lat|the component overview]].
+
+[[tests/test_prepare_content.py#Preparation]] exercises the timestamp rules using a disposable checkout.

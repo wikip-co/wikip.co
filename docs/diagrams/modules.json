@@ -3,98 +3,77 @@
   "direction": "TB",
   "graph_attr": {
     "bgcolor": "#ffffff",
-    "pad": "0.24",
-    "ranksep": "0.42",
-    "nodesep": "0.24",
+    "pad": "0.32",
+    "ranksep": "0.67",
+    "nodesep": "0.44",
     "fontname": "DejaVu Sans Bold",
     "fontsize": "16",
-    "fontcolor": "#183652"
+    "fontcolor": "#183652",
+    "label": "",
+    "splines": "polyline",
+    "dpi": "125"
   },
   "node_attr": {
+    "shape": "plain",
     "fontname": "DejaVu Sans",
-    "fontsize": "12",
-    "fontcolor": "#19334d",
-    "penwidth": "1.25",
-    "margin": "0.15,0.11",
-    "height": "0.53"
+    "fontsize": "13",
+    "fontcolor": "#153646"
   },
   "edge_attr": {
     "arrowsize": "0.72",
-    "color": "#596f89",
-    "penwidth": "1.25"
+    "color": "#557990",
+    "penwidth": "1.25",
+    "tailport": "s",
+    "headport": "n"
   },
   "nodes": [
     {
       "id": "n0",
       "label": "generator.yml",
-      "attrs": {
-        "color": "#4076a3",
-        "fillcolor": "#e6f1fb",
-        "style": "rounded,filled"
-      }
+      "icon": "onprem.ci.GithubActions",
+      "description": "Orchestrate publication"
     },
     {
       "id": "n1",
       "label": "prepare-content",
-      "attrs": {
-        "color": "#7086a1",
-        "fillcolor": "#f3f6fa",
-        "style": "rounded,filled"
-      }
+      "icon": "programming.language.Bash",
+      "description": "Mirror source pages"
     },
     {
       "id": "n2",
       "label": "site-content-excludes.txt",
-      "attrs": {
-        "color": "#8d72b1",
-        "fillcolor": "#f3edff",
-        "style": "rounded,filled"
-      }
+      "icon": "custom.workflow.Collectors",
+      "description": "Omit non-article paths"
     },
     {
       "id": "n3",
       "label": "site/package.json",
-      "attrs": {
-        "color": "#7086a1",
-        "fillcolor": "#f3f6fa",
-        "style": "rounded,filled"
-      }
+      "icon": "programming.language.NodeJS",
+      "description": "Define site dependencies"
     },
     {
       "id": "n4",
       "label": "site config and theme",
-      "attrs": {
-        "color": "#8d72b1",
-        "fillcolor": "#f3edff",
-        "style": "rounded,filled"
-      }
+      "icon": "azure.general.Gear",
+      "description": "Configure rendering"
     },
     {
       "id": "n5",
       "label": "Dockerfile",
-      "attrs": {
-        "color": "#8d72b1",
-        "fillcolor": "#f3edff",
-        "style": "rounded,filled"
-      }
+      "icon": "onprem.container.Docker",
+      "description": "Package generated site"
     },
     {
       "id": "n6",
       "label": "build-site",
-      "attrs": {
-        "color": "#4076a3",
-        "fillcolor": "#e6f1fb",
-        "style": "rounded,filled"
-      }
+      "icon": "programming.language.Bash",
+      "description": "Run local build"
     },
     {
       "id": "n7",
       "label": "public/ output",
-      "attrs": {
-        "color": "#8d72b1",
-        "fillcolor": "#f3edff",
-        "style": "rounded,filled"
-      }
+      "icon": "digitalocean.storage.Folder",
+      "description": "Store generated pages"
     }
   ],
   "edges": [
@@ -131,5 +110,7 @@
       "to": "n7"
     }
   ],
-  "wrap_width": 35
+  "wrap_width": 26,
+  "icon_layout": "above",
+  "icon_size": 52
 }
