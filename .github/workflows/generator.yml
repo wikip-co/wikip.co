@@ -17,6 +17,7 @@ on:
       - 'scripts/**'
       - 'site-content-excludes.txt'
       - 'site/**'
+      - 'tests/**'
 
 permissions:
   contents: read
@@ -30,6 +31,9 @@ jobs:
         with:
           fetch-depth: 1
           submodules: false
+
+      - name: Run site preparation and template tests
+        run: python3 -m unittest discover -s tests
 
       - name: Check out content
         uses: actions/checkout@v4
@@ -71,19 +75,25 @@ jobs:
           npm --prefix site run build
 
       - name: Publish generated site
+        id: publish
         run: |
+          content_sha="$(git -C .build/content-repo rev-parse HEAD)"
+          echo "content_sha=${content_sha}" >> "$GITHUB_OUTPUT"
           rsync -a --delete --exclude='.git/' public/ .build/public-repo/
           git -C .build/public-repo config user.email "me@anthonyrussano.com"
           git -C .build/public-repo config user.name "Anthony Russano"
           git -C .build/public-repo add --all
           if git -C .build/public-repo diff --cached --quiet; then
-            echo "No public changes to publish."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No public changes to publish (content_sha=${content_sha})."
             exit 0
           fi
-          git -C .build/public-repo commit -m "workflow publish: ${GITHUB_SHA}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git -C .build/public-repo commit -m "workflow publish: content ${content_sha} (site ${GITHUB_SHA})"
           git -C .build/public-repo push origin main
 
       - name: Prepare Docker image
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'push'
         id: prep
         env:
           DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
@@ -92,20 +102,24 @@ jobs:
           echo "tags=${docker_image}:latest" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'push'
         uses: docker/setup-qemu-action@v3
         with:
           platforms: all
 
       - name: Set up Docker Buildx
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'push'
         uses: docker/setup-buildx-action@v3
 
       - name: Log in to Docker Hub
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'push'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Build and push Docker image
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'push'
         uses: docker/build-push-action@v6
         with:
           context: .

@@ -9,7 +9,7 @@
   "lat.md/lat.md": "bbab01344a8019f24aa9997c097e2f0896bdfabf0effe773001a9651145ee948",
   "lat.md/operation.md": "bb870a411cb496894b7e51dd8ee04710be65ce2f217b14ee5cf6c725e2fe818a",
   "scripts/build-site": "6ec22ba5a0c5b19f10b4489e364de6dc9e10d010d2a47ab3fd13a38a8fb3fd49",
-  "scripts/prepare-content": "b20908054c5819e419b9e47abb21986236a2b01224a65899cb60847ba58dd42b",
-  "site-content-excludes.txt": "f5449826c9a353fe36c203b8a010bceedfdda409660860c9b487176dae90032a",
-  "tests/test_prepare_content.py": "3ffaa4bc80705008ec0ba1ce8b398ff7ac233d3ac4b27c80ca751f8ad25aef98"
+  "scripts/prepare-content": "97b7cce68355acd5524ea7843ce82ffc1ba3c35e12aea95325e739bc42b63a5b",
+  "site-content-excludes.txt": "9c18b69b2f88172979ba2a67361352c2cd10d54c459b2232874924a0eacf18a4",
+  "tests/test_prepare_content.py": "c83b40983ddd55797d3d5f17897b0852669e5f7908010f7de12a0488488f64e2"
 }

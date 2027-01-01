@@ -4,23 +4,29 @@
             <div class="article-meta">
                 <%- partial('post/cat') %>
             </div>
-            <% if (theme.history_control.enable) { 
-                let file_path = `${site.data.resources.branch}/site/source/${post.source}`;%>
+            <% if (theme.history_control.enable) {
+                const branch = encodeURIComponent(site.data.resources.branch || 'main');
+                const rel_path = String(post.source || '')
+                    .replace(/^\/?_posts\//, '')
+                    .split('/')
+                    .map(encodeURIComponent)
+                    .join('/');
+                const file_path = `${branch}/${rel_path}`; %>
                 <div class="article-meta-button">
-                    <a href="<%= site.data.resources.repo %><%= `/edit/main/site/source/_posts/template` %>"> New </a>
+                    <a href="<%= `${site.data.resources.repo}/new/${branch}` %>"> New </a>
                 </div>
                 <div class="article-meta-button">
-                    <a href='<%= site.data.resources.repo %><%= `/edit/${file_path}` %>'> Edit </a>
+                    <a href="<%= `${site.data.resources.repo}/edit/${file_path}` %>"> Edit </a>
                 </div>
                 <div class="article-meta-button">
-                    <a href='<%= site.data.resources.repo %><%= `/commits/${file_path}` %>'> History </a>
+                    <a href="<%= `${site.data.resources.repo}/commits/${file_path}` %>"> History </a>
                 </div>
                 <div class="article-meta-button">
-                    <a href='<%= site.data.resources.repo %><%= `/raw/${file_path}` %>'> Source </a>
+                    <a href="<%= `${site.data.resources.repo}/blob/${file_path}` %>"> Source </a>
                 </div>
             <% } %>
             <h1 class="article-title">
-                <span style="cursor: pointer;" onclick="myFunction3()"><%= post.title %></span>
+                <span><%= post.title %></span>
             </h1>
             <div style="position: relative; margin: auto;">
                 <% const imagePublicId = article_image_public_id(page); %>

@@ -63,14 +63,27 @@ while IFS= read -r -d '' file; do
   changed["$file"]=1
 done < <(git -C "$source_repo" diff --name-only -z HEAD -- '*.md')
 
-git -C "$source_repo" ls-files -z -- '*.md' |
-  while IFS= read -r -d '' file; do
-    [[ -z "${changed[$file]:-}" ]] || continue
-    timestamp="$(git -C "$source_repo" log -1 --format=%ct -- "$file")"
-    if [[ -n "$timestamp" && -f "$destination/$file" ]]; then
-      touch -d "@${timestamp}" "$destination/$file"
-    fi
-  done
+declare -A tracked=()
+while IFS= read -r -d '' file; do
+  tracked["$file"]=1
+done < <(git -C "$source_repo" ls-files -z -- '*.md')
+
+declare -A seen=()
+commit_ts=""
+while IFS= read -r line; do
+  if [[ "$line" == COMMIT\ * ]]; then
+    commit_ts="${line#COMMIT }"
+    continue
+  fi
+  [[ -n "$line" && -n "$commit_ts" ]] || continue
+  [[ -n "${tracked[$line]:-}" ]] || continue
+  [[ -z "${seen[$line]:-}" ]] || continue
+  seen["$line"]=1
+  [[ -z "${changed[$line]:-}" ]] || continue
+  if [[ -f "$destination/$line" ]]; then
+    touch -d "@${commit_ts}" "$destination/$line"
+  fi
+done < <(git -C "$source_repo" -c core.quotePath=false log --format='COMMIT %ct' --name-only -- '*.md')
 
 printf 'Prepared content from %s at %s\n' \
   "$source_repo" "$(git -C "$source_repo" rev-parse --short HEAD)"
