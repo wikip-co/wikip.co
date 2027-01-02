@@ -31,55 +31,49 @@
       "id": "n0",
       "label": "Content dispatch",
       "icon": "onprem.vcs.Github",
-      "description": "Signal merged content"
+      "description": "Exact content_sha trigger"
     },
     {
       "id": "n1",
       "label": "Site push or manual",
       "icon": "onprem.vcs.Git",
-      "description": "Select site revision"
+      "description": "Site, script, or test edits"
     },
     {
       "id": "n2",
-      "label": "Actions runner",
+      "label": "CI unittest gate",
       "icon": "onprem.ci.GithubActions",
-      "description": "Coordinate the build"
+      "description": "Run test_prepare_content.py"
     },
     {
       "id": "n3",
-      "label": "Site and content checkouts",
-      "icon": "digitalocean.storage.Folder",
-      "description": "Resolve source trees"
+      "label": "Prepare posts",
+      "icon": "custom.workflow.Collectors",
+      "description": "Excludes & 1-pass git log"
     },
     {
       "id": "n4",
-      "label": "Prepare posts",
-      "icon": "custom.workflow.Collectors",
-      "description": "Mirror selected pages"
+      "label": "Hexo Node 20 build",
+      "icon": "programming.language.NodeJS",
+      "description": "Generate static HTML"
     },
     {
       "id": "n5",
-      "label": "Hexo build",
-      "icon": "programming.language.NodeJS",
-      "description": "Generate static output"
+      "label": "wikip-co/public",
+      "icon": "onprem.vcs.Git",
+      "description": "Commit with content_sha"
     },
     {
       "id": "n6",
-      "label": "Generated site repo",
-      "icon": "onprem.vcs.Git",
-      "description": "Store published files"
+      "label": "Node 20 Docker image",
+      "icon": "onprem.container.Docker",
+      "description": "Skip on no-op dispatch"
     },
     {
       "id": "n7",
-      "label": "Docker image",
-      "icon": "onprem.container.Docker",
-      "description": "Package the site"
-    },
-    {
-      "id": "n8",
-      "label": "Registry",
+      "label": "Docker Hub",
       "icon": "digitalocean.storage.Space",
-      "description": "Host built images"
+      "description": "Publish multi-arch image"
     }
   ],
   "edges": [
@@ -108,12 +102,8 @@
       "to": "n6"
     },
     {
-      "from": "n5",
+      "from": "n6",
       "to": "n7"
-    },
-    {
-      "from": "n7",
-      "to": "n8"
     }
   ],
   "wrap_width": 26,

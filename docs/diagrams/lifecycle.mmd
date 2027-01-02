@@ -1,8 +1,11 @@
 stateDiagram-v2
     [*] --> Scheduled
-    Scheduled --> Prepared : Checkouts ready
-    Prepared --> Built : Hexo success
+    Scheduled --> Testing : Run unittest suite
+    Testing --> Failed : Test failure
+    Testing --> Prepared : Checkouts & 1-pass mtimes
+    Prepared --> Built : Hexo Node 20 success
     Prepared --> Failed : Build error
-    Built --> SitePublished : Publish output
-    SitePublished --> ImagePushed : Registry upload
+    Built --> NoOpSkipped : Zero diff on dispatch
+    Built --> SitePublished : Push wikip-co/public
+    SitePublished --> ImagePushed : Build & push Node 20 image
     SitePublished --> Failed : Image error

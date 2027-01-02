@@ -1,8 +1,8 @@
 # wikip.co diagrams
 
-The site generator consumes an independent content checkout. Publication of generated files and the Docker image are distinct steps.
+The site generator tests preparation and theme templates, stages filtered content with single-pass timestamps, builds on Node 20, and skips Docker publication on no-op dispatches.
 
-[Source entry point](../../.github/workflows/generator.yml) · [Research atlas](https://wikip-co.github.io/wikip-research-project/architecture/) · Reviewed December 31, 2026
+[Source entry point](../../.github/workflows/generator.yml) · [Research atlas](https://wikip-co.github.io/wikip-research-project/architecture/) · Reviewed January 2, 2027
 
 [Architecture](#architecture) · [Flowchart](#flowchart) · [State machine](#state-machine) · [CLI architecture](#cli-architecture) · [Module map](#module-map) · [Checked statechart](#checked-statechart)
 

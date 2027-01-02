@@ -31,49 +31,55 @@
       "id": "n0",
       "label": "generator.yml",
       "icon": "onprem.ci.GithubActions",
-      "description": "Orchestrate publication"
+      "description": "Test, build, no-op skip"
     },
     {
       "id": "n1",
-      "label": "prepare-content",
-      "icon": "programming.language.Bash",
-      "description": "Mirror source pages"
+      "label": "test_prepare_content.py",
+      "icon": "programming.language.Python",
+      "description": "Test mtimes, excludes, EJS"
     },
     {
       "id": "n2",
-      "label": "site-content-excludes.txt",
-      "icon": "custom.workflow.Collectors",
-      "description": "Omit non-article paths"
+      "label": "prepare-content",
+      "icon": "programming.language.Bash",
+      "description": "1-pass git log & rsync"
     },
     {
       "id": "n3",
-      "label": "site/package.json",
-      "icon": "programming.language.NodeJS",
-      "description": "Define site dependencies"
+      "label": "site-content-excludes.txt",
+      "icon": "custom.workflow.Collectors",
+      "description": "Exclude .github, .gitignore"
     },
     {
       "id": "n4",
-      "label": "site config and theme",
-      "icon": "azure.general.Gear",
-      "description": "Configure rendering"
+      "label": "site/package.json",
+      "icon": "programming.language.NodeJS",
+      "description": "Locked Hexo dependencies"
     },
     {
       "id": "n5",
-      "label": "Dockerfile",
-      "icon": "onprem.container.Docker",
-      "description": "Package generated site"
+      "label": "wiki theme EJS",
+      "icon": "azure.general.Gear",
+      "description": "Strip _posts/ content links"
     },
     {
       "id": "n6",
-      "label": "build-site",
-      "icon": "programming.language.Bash",
-      "description": "Run local build"
+      "label": "Dockerfile (Node 20)",
+      "icon": "onprem.container.Docker",
+      "description": "node:20-alpine container"
     },
     {
       "id": "n7",
+      "label": "build-site",
+      "icon": "programming.language.Bash",
+      "description": "Local prepare + Hexo build"
+    },
+    {
+      "id": "n8",
       "label": "public/ output",
       "icon": "digitalocean.storage.Folder",
-      "description": "Store generated pages"
+      "description": "Generated static site"
     }
   ],
   "edges": [
@@ -82,32 +88,44 @@
       "to": "n1"
     },
     {
-      "from": "n1",
+      "from": "n0",
       "to": "n2"
     },
     {
       "from": "n0",
-      "to": "n3"
-    },
-    {
-      "from": "n3",
       "to": "n4"
     },
     {
       "from": "n0",
+      "to": "n6"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n1",
       "to": "n5"
     },
     {
-      "from": "n6",
-      "to": "n1"
-    },
-    {
-      "from": "n6",
+      "from": "n2",
       "to": "n3"
     },
     {
-      "from": "n3",
-      "to": "n7"
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n7",
+      "to": "n2"
+    },
+    {
+      "from": "n7",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n8"
     }
   ],
   "wrap_width": 26,

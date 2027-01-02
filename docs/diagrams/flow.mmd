@@ -1,24 +1,36 @@
 flowchart TB
     n0(["Receive build event"])
-    n1{"Content SHA provided?"}
-    n2(["Use content main"])
-    n3["Check out pinned content"]
-    n4["Prepare source posts"]
-    n5{"Clean build succeeds?"}
-    n6(["Publish site then build image"])
-    n7(["Stop failed build"])
+    n1{"unittest suite passes?"}
+    n2(["Stop on test failure"])
+    n3{"Content SHA provided?"}
+    n4["Check out content main"]
+    n5["Check out pinned content_sha"]
+    n6["prepare-content (excludes + 1-pass mtimes)"]
+    n7{"Hexo Node 20 build succeeds?"}
+    n8(["Stop on build error"])
+    n9{"Public diff changed or push?"}
+    n10(["Log content_sha & skip Docker"])
+    n11(["Push public & build Node 20 image"])
     n0 --> n1
     n1 -->|No| n2
     n1 -->|Yes| n3
-    n2 --> n4
-    n3 --> n4
-    n4 --> n5
-    n5 -->|Yes| n6
-    n5 -->|No| n7
+    n3 -->|No| n4
+    n3 -->|Yes| n5
+    n4 --> n6
+    n5 --> n6
+    n6 --> n7
+    n7 -->|No| n8
+    n7 -->|Yes| n9
+    n9 -->|No| n10
+    n9 -->|Yes| n11
     classDef pass fill:#d5f6e6,stroke:#17835e,color:#104f42
     classDef issue fill:#ffe7d8,stroke:#c95628,color:#81330a
     classDef check fill:#e4efff,stroke:#476fba,color:#103568
     class n1 check
-    class n5 check
-    class n7 issue
-    class n6 pass
+    class n3 check
+    class n7 check
+    class n9 check
+    class n2 issue
+    class n8 issue
+    class n10 pass
+    class n11 pass

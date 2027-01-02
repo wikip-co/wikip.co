@@ -1,39 +1,41 @@
 # wikip.co diagrams
 
+Visual architecture, build commands, CI decision flow, and lifecycle for generating and publishing `wikip.co`.
+
 Follow [[operation|the operating guide]] alongside these views. The [editable gallery](https://github.com/wikip-co/wikip.co/tree/main/docs/diagrams) includes the source models and verification notes.
 
 ## Architecture
 
-Identify the inputs, local processing and external dependencies.
+Content dispatch, CI `unittest` gate, filtered post preparation, Hexo build, and conditional Docker publishing.
 
 ![wikip.co Architecture](../docs/diagrams/architecture.png)
 
 ## Flow and failure paths
 
-Follow a successful operation and its early exits.
+Test gate, content SHA selection, single-pass mtime staging, Hexo build, and no-op Docker skip paths.
 
 ![wikip.co Flow and failure paths](../docs/diagrams/flow.png)
 
 ## Module dependencies
 
-Locate the code responsible for each handoff.
+Workflow, preparation scripts, exclusion list, tests, theme templates, and Node 20 Dockerfile.
 
 ![wikip.co Module dependencies](../docs/diagrams/modules.png)
 
 ## Command entry points
 
-Match the command or control to its implementation.
+Local build helpers, `unittest` suite, and `npm --prefix site` Hexo scripts mapped to outputs.
 
 ![wikip.co Command entry points](../docs/diagrams/cli.png)
 
 ## State machine
 
-Check when the operation can finish or require intervention.
+Release states from scheduled trigger through tests, build, site publish, no-op skip, and image push.
 
 ![wikip.co State machine](../docs/diagrams/lifecycle.png)
 
 ## Checked statechart
 
-Inspect the modeled transitions alongside the bounded verification report.
+Bounded TLA+ verification of the site publication path and explicit failure exits.
 
 ![wikip.co Checked statechart](../docs/diagrams/statechart.png)

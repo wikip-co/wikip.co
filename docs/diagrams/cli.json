@@ -29,51 +29,51 @@
   "nodes": [
     {
       "id": "n0",
-      "label": "Build entry points",
+      "label": "Build & test entry points",
       "icon": "programming.language.Bash",
-      "description": "Select build route"
+      "description": "Local and CI commands"
     },
     {
       "id": "n1",
-      "label": "scripts/build-site",
-      "icon": "programming.language.Bash",
-      "description": "Run local generation"
+      "label": "unittest discover",
+      "icon": "programming.language.Python",
+      "description": "Verify excludes & EJS"
     },
     {
       "id": "n2",
-      "label": "scripts/prepare-content",
+      "label": "scripts/build-site",
       "icon": "programming.language.Bash",
-      "description": "Synchronize articles"
+      "description": "Prepare, clean, build"
     },
     {
       "id": "n3",
-      "label": "npm --prefix site",
-      "icon": "programming.language.NodeJS",
-      "description": "Run site scripts"
+      "label": "scripts/prepare-content",
+      "icon": "programming.language.Bash",
+      "description": "1-pass git log & rsync"
     },
     {
       "id": "n4",
-      "label": "Prepare posts",
-      "icon": "digitalocean.storage.Folder",
-      "description": "Stage Markdown posts"
+      "label": "npm --prefix site",
+      "icon": "programming.language.NodeJS",
+      "description": "Run clean and build"
     },
     {
       "id": "n5",
-      "label": "Incremental content copy",
-      "icon": "custom.workflow.Collectors",
-      "description": "Preserve unchanged dates"
+      "label": "Regression check",
+      "icon": "ibm.general.Monitoring",
+      "description": "Assert links & mtimes"
     },
     {
       "id": "n6",
-      "label": "clean · build",
-      "icon": "programming.language.NodeJS",
-      "description": "Regenerate static output"
+      "label": "Filtered _posts",
+      "icon": "digitalocean.storage.Folder",
+      "description": "No .github or .gitignore"
     },
     {
       "id": "n7",
-      "label": "Generated pages",
+      "label": "Generated public/",
       "icon": "digitalocean.network.Domain",
-      "description": "Inspect rendered articles"
+      "description": "Static HTML output"
     }
   ],
   "edges": [
@@ -90,19 +90,27 @@
       "to": "n3"
     },
     {
-      "from": "n1",
+      "from": "n0",
       "to": "n4"
     },
     {
-      "from": "n2",
+      "from": "n1",
       "to": "n5"
+    },
+    {
+      "from": "n2",
+      "to": "n6"
     },
     {
       "from": "n3",
       "to": "n6"
     },
     {
-      "from": "n6",
+      "from": "n2",
+      "to": "n7"
+    },
+    {
+      "from": "n4",
       "to": "n7"
     }
   ],
